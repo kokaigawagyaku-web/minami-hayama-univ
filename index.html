@@ -750,7 +750,7 @@
        左下・下中央・右下のテロップが切れない。左右に余る部分はダークネイビー。 */
     .hero-cinema-stage {
       position: relative;
-      --hero-chrome: 156px; /* 上部バー＋ヘッダー＋動画下の細い帯 */
+      --hero-chrome: 118px; /* 上部バー＋ヘッダー＋下の金線（動画下の帯は削除済み） */
       width: min(100%, calc(max(360px, 100vh - var(--hero-chrome)) * 832 / 480));
       width: min(100%, calc(max(360px, 100svh - var(--hero-chrome)) * 832 / 480));
       margin: 0 auto;
@@ -933,26 +933,13 @@
     <section class="hero-cinema" id="hero-pv" aria-label="南葉山科学大学 プロモーション映像">
       <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;">南葉山科学大学 — ほどほどを、きわめる。</h1>
       <div class="hero-cinema-stage">
-        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-describedby="heroSummaryText">
+        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-label="南葉山科学大学 プロモーション映像 第2弾・第3弾・第4弾（約23秒）">
           <source src="assets/hero-pv.mp4" type="video/mp4">
           お使いのブラウザは動画再生に対応していません。
         </video>
         <div class="hero-cinema-ui">
           <button type="button" class="hero-pill" id="heroMuteBtn" aria-pressed="true">音声ON</button>
           <button type="button" class="hero-pill" id="heroPauseBtn" aria-pressed="false">一時停止</button>
-        </div>
-      </div>
-      <div class="hero-cinema-bar">
-        <div class="container hero-cinema-bar-inner">
-          <div class="hero-cinema-links">
-            <span class="hero-motto-line">建学の精神　ほどほどを、きわめる。</span>
-            <a href="#campus-video">第1弾 キャンパス風景を見る ↓</a>
-            <a href="#about">大学概要へ</a>
-          </div>
-          <details>
-            <summary>映像の説明（文字情報）</summary>
-            <p id="heroSummaryText">南葉山科学大学のプロモーション映像 第2弾・第3弾（約16秒・音声あり／初期状態はミュート、ループ再生）。前半は実験室で白衣の学生たちがペンギンのヒナの大きさを木の定規で測り、大きな窓の外では海を背に力士が稽古をしています。テロップ「南葉山科学大学」「毎日が探求」。後半は海の見える研究室で、白衣に眼鏡の博士風の男性がビーカー入りのプリンを食べ、「学生の自主性を大切にしています。」と語ります。</p>
-          </details>
         </div>
       </div>
     </section>
