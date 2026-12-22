@@ -827,6 +827,53 @@
       .hero-cinema-bar { font-size: 11.5px; }
     }
 
+
+    /* ===== 第2代学長 公式肖像写真 ===== */
+    .president-card.has-portrait {
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .president-portrait {
+      margin: 0;
+      width: 100%;
+    }
+    .president-portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--gold-600);
+      background: var(--tide-50);
+    }
+    .president-portrait figcaption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--navy-900);
+    }
+    .president-portrait figcaption small {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--ink-500);
+    }
+    @media (max-width: 860px) {
+      .president-card.has-portrait { grid-template-columns: 1fr; gap: 20px; }
+      .president-portrait { max-width: 320px; margin: 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .president-card.has-portrait { padding: 20px 16px; }
+      .president-portrait { max-width: 280px; }
+    }
   </style>
 </head>
 <body>
@@ -969,7 +1016,11 @@
           <h2 class="section-title">建学の精神・学長挨拶・歴代学長</h2>
           <span class="section-en">Message from the President &amp; History</span>
         </div>
-        <article class="president-card">
+        <article class="president-card has-portrait">
+          <figure class="president-portrait">
+            <img src="assets/president-hayamamaru.jpg" alt="第2代学長 葉山丸 海平 公式肖像写真（ペンギンのぬいぐるみを胸の前に抱えている）" width="864" height="1152" loading="lazy" decoding="async">
+            <figcaption>第2代学長　葉山丸 海平<small>はやままる・かいへい</small></figcaption>
+          </figure>
           <div>
             <div class="motto-label">建学の精神</div>
             <p class="motto-text">ほどほどを、きわめる。</p>
@@ -977,14 +1028,6 @@
               急ぐな。まず海を見ろ。初代・道原伯陽先生が就任3日目に「机に向かうより自分でプリンを焼いたほうが道に近い」と去ってから、思いがけず舵を取ることになりました。南葉山科学大学は、成果を競うより、潮の満ち引きのようにちょうどよい加減を探すための大学です。海と山のあいだで、今日もほどほどに研究しています。
             </p>
             <p class="president-sign">南葉山科学大学 第2代学長　葉山丸 海平（はやままる・かいへい）</p>
-          </div>
-          <div class="seal-box" aria-hidden="true">
-            <svg width="36" height="36" viewBox="0 0 36 36">
-              <circle cx="18" cy="18" r="15" fill="none" stroke="#9a7b3c" stroke-width="1.5"/>
-              <path d="M9 21 Q18 15 27 21" fill="none" stroke="#122c4a" stroke-width="1.8"/>
-              <circle cx="18" cy="13" r="2.2" fill="#122c4a"/>
-            </svg>
-            <span>学長室</span>
           </div>
         </article>
 
