@@ -874,6 +874,40 @@
       .president-card.has-portrait { padding: 20px 16px; }
       .president-portrait { max-width: 280px; }
     }
+  
+    /* Campus Life Video: 2-column clean layout */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .video-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy-900);
+      padding: 14px;
+    }
+    .video-card-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-900);
+      letter-spacing: 0.02em;
+    }
+    .video-card .video-stage { position: relative; }
+    .video-card-ctrls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .video-card-ctrls .video-toggle-btn {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+    @media (max-width: 760px) {
+      .video-grid { grid-template-columns: 1fr; gap: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -961,27 +995,31 @@
           <h2 class="section-title">キャンパスライフ紹介映像</h2>
           <span class="section-en">Campus Life Movie</span>
         </div>
-        <div class="video-shell">
-          <div class="video-stage">
-            <video id="campusVideo" autoplay muted loop playsinline preload="metadata" aria-describedby="videoSummaryText">
-              <source src="assets/campus-life.mp4" type="video/mp4">
-              お使いのブラウザは動画再生に対応していません。下の「動画のテキスト要約」をご覧ください。
-            </video>
-          </div>
-          <div class="video-controls-bar">
-            <div class="video-ctrl-left">
-              <button type="button" class="video-toggle-btn" id="videoToggleBtn" aria-pressed="false">一時停止</button>
-              <button type="button" class="video-toggle-btn" id="videoMuteBtn" aria-pressed="true">音声ON</button>
-              <span class="video-meta-text" id="videoStatusText">自動再生中（ミュート・約15秒ループ）</span>
+        <div class="video-grid">
+          <article class="video-card">
+            <h3 class="video-card-title">キャンパスライフ紹介映像 第1弾</h3>
+            <div class="video-stage">
+              <video class="campus-movie" autoplay muted loop playsinline preload="metadata" aria-label="キャンパスライフ紹介映像 第1弾">
+                <source src="assets/campus-life.mp4" type="video/mp4">
+              </video>
             </div>
-            <span class="a11y-badge">JIS X 8341-3 配慮：停止ボタン・文字要約付</span>
-          </div>
-          <details class="video-transcript">
-            <summary>動画のテキスト要約（文字情報）</summary>
-            <p id="videoSummaryText">
-              南葉山科学大学 潮見ヶ丘キャンパスの紹介映像（約15秒・音声あり／初期状態ミュート）。冒頭「南葉山科学大学　学びの海へ。」のテロップとともに、研究棟テラスを語り合いながら歩く学生たち、奥の芝生広場で稽古に励む力士たちの姿、そして相模湾と緑の丘のパノラマを1カットで映し出します。後半は海風に髪がなびく学生のアップ（背景の芝生では力士が黙々とてっぽう稽古を継続）へ切り替わり、「どこまでも、広がる。」のコピーで締めくくります。
-            </p>
-          </details>
+            <div class="video-card-ctrls">
+            <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false">一時停止</button>
+            <button type="button" class="video-toggle-btn" data-video-mute aria-pressed="true">音声ON</button>
+            </div>
+          </article>
+          <article class="video-card">
+            <h3 class="video-card-title">学生インタビュー：いつでも土俵がある環境</h3>
+            <div class="video-stage">
+              <video class="campus-movie" autoplay muted loop playsinline preload="metadata" aria-label="学生インタビュー：いつでも土俵がある環境">
+                <source src="assets/campus-life-2.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="video-card-ctrls">
+            <button type="button" class="video-toggle-btn" data-video-toggle aria-pressed="false">一時停止</button>
+            <button type="button" class="video-toggle-btn" data-video-mute aria-pressed="true">音声ON</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1012,7 +1050,7 @@
             <div class="motto-label">建学の精神</div>
             <p class="motto-text">ほどほどを、きわめる。</p>
             <p class="president-body">
-              急ぐな。まず海を見ろ。初代・道原伯陽先生が就任3日目に「机に向かうより自分でプリンを焼いたほうが道に近い」と去ってから、思いがけず舵を取ることになりました。南葉山科学大学は、成果を競うより、潮の満ち引きのようにちょうどよい加減を探すための大学です。海と山のあいだで、今日もほどほどに研究しています。
+              急ぐな。まず海を見ろ。初代・十代目 雷電為右衛門先生が就任3日目に「机に向かうより自分でプリンを焼いたほうが道に近い」と去ってから、思いがけず舵を取ることになりました。南葉山科学大学は、成果を競うより、潮の満ち引きのようにちょうどよい加減を探すための大学です。海と山のあいだで、今日もほどほどに研究しています。
             </p>
             <p class="president-sign">南葉山科学大学 第2代学長　葉山丸 海平（はやままる・かいへい）</p>
           </div>
@@ -1033,7 +1071,7 @@
               <tbody>
                 <tr>
                   <th>初代</th>
-                  <td>道原 伯陽（みちはら・はくよう）</td>
+                  <td>十代目 雷電為右衛門（じゅうだいめ・らいでん・ためえもん）</td>
                   <td>就任1日目〜3日目（在任：3日間）</td>
                   <td>
                     一身上の都合により辞職
@@ -1385,36 +1423,37 @@
         });
       });
 
-      const campusVideo = document.getElementById("campusVideo");
-      const videoToggleBtn = document.getElementById("videoToggleBtn");
-      const videoStatusText = document.getElementById("videoStatusText");
-
-      function syncVideoUi() {
-        if (!campusVideo || !videoToggleBtn || !videoStatusText) return;
-        const paused = campusVideo.paused;
-        videoToggleBtn.textContent = paused ? "再生する" : "一時停止";
-        videoToggleBtn.setAttribute("aria-pressed", String(paused));
-        videoStatusText.textContent = paused
-          ? "一時停止中（音声なし・6秒ループ／試作1本目）"
-          : "自動再生中（ミュート・約15秒ループ）";
-      }
-
-      if (campusVideo && videoToggleBtn) {
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          campusVideo.pause();
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll(".video-card").forEach(function (card) {
+        const v = card.querySelector("video");
+        const tBtn = card.querySelector("[data-video-toggle]");
+        const mBtn = card.querySelector("[data-video-mute]");
+        if (!v) return;
+        const syncToggle = function () {
+          if (!tBtn) return;
+          tBtn.textContent = v.paused ? "再生する" : "一時停止";
+          tBtn.setAttribute("aria-pressed", String(v.paused));
+        };
+        const syncMute = function () {
+          if (!mBtn) return;
+          mBtn.textContent = v.muted ? "音声ON" : "ミュート";
+          mBtn.setAttribute("aria-pressed", String(v.muted));
+        };
+        if (reduceMotion) v.pause();
+        v.addEventListener("play", syncToggle);
+        v.addEventListener("pause", syncToggle);
+        v.addEventListener("volumechange", syncMute);
+        syncToggle();
+        syncMute();
+        if (tBtn) {
+          tBtn.addEventListener("click", function () {
+            if (v.paused) { v.play().catch(function () {}); } else { v.pause(); }
+          });
         }
-        syncVideoUi();
-        campusVideo.addEventListener("play", syncVideoUi);
-        campusVideo.addEventListener("pause", syncVideoUi);
-        videoToggleBtn.addEventListener("click", function () {
-          if (campusVideo.paused) {
-            campusVideo.play().catch(function () {});
-          } else {
-            campusVideo.pause();
-          }
-          syncVideoUi();
-        });
-      }
+        if (mBtn) {
+          mBtn.addEventListener("click", function () { v.muted = !v.muted; syncMute(); });
+        }
+      });
 
       const heroVideo = document.getElementById("heroVideo");
       const heroMuteBtn = document.getElementById("heroMuteBtn");
@@ -1444,16 +1483,6 @@
             heroMuteBtn.setAttribute("aria-pressed", String(heroVideo.muted));
           });
         }
-      }
-
-      const videoMuteBtn = document.getElementById("videoMuteBtn");
-      const campusVideoEl = document.getElementById("campusVideo");
-      if (videoMuteBtn && campusVideoEl) {
-        videoMuteBtn.addEventListener("click", function () {
-          campusVideoEl.muted = !campusVideoEl.muted;
-          videoMuteBtn.textContent = campusVideoEl.muted ? "音声ON" : "ミュート";
-          videoMuteBtn.setAttribute("aria-pressed", String(campusVideoEl.muted));
-        });
       }
 
       renderNewsTabs();
