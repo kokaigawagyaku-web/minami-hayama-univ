@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>南葉山科学大学 | MINAMI-HAYAMA UNIVERSITY OF SCIENCE</title>
+  <style>
+    :root {
+      --navy-950: #0c1f35;
+      --navy-900: #122c4a;
+      --navy-800: #1c3f66;
+      --navy-700: #295584;
+      --tide-200: #dce8f2;
+      --tide-100: #eef4f9;
+      --tide-50: #f7fafc;
+      --gold-600: #9a7b3c;
+      --gold-100: #f8f3e6;
+      --alert-700: #9b2226;
+      --alert-50: #fdf3f3;
+      --alert-border: #e5b8ba;
+      --ink-900: #1a222c;
+      --ink-700: #3d4b5c;
+      --ink-500: #637386;
+      --border: #d5dfe9;
+      --white: #ffffff;
+      --radius: 4px;
+      --max-w: 1120px;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink-900);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+    a { color: var(--navy-800); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .util-bar {
+      background: var(--navy-950);
+      color: #d6e2ee;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .util-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 36px;
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+    .audience-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      align-items: center;
+    }
+    .audience-nav button {
+      background: none;
+      border: none;
+      color: #d6e2ee;
+      font-size: 12px;
+      padding: 2px 0;
+    }
+    .audience-nav button:hover { color: var(--white); text-decoration: underline; }
+    .util-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ver-pill {
+      font-size: 11px;
+      padding: 1px 7px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 2px;
+      color: #cfe0f0;
+      letter-spacing: 0.04em;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 2px;
+      font-size: 11px;
+      padding: 2px 8px;
+      letter-spacing: 0.06em;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy-900);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--navy-900);
+    }
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+    .global-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .global-nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-900);
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .global-nav a:hover {
+      color: var(--navy-800);
+      border-bottom-color: var(--navy-800);
+      text-decoration: none;
+    }
+    .menu-toggle {
+      display: none;
+      background: var(--tide-50);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--tide-50);
+      padding: 10px 20px 16px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
+      padding: 9px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy-900);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: var(--white);
+      overflow: hidden;
+      border-bottom: 4px solid var(--gold-600);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 58px 0 54px;
+      max-width: 760px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d6e6f5;
+      border-left: 3px solid var(--gold-600);
+      padding-left: 10px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4.4vw, 40px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.35;
+    }
+    .hero-lead {
+      margin: 0 0 22px;
+      color: #dce9f5;
+      font-size: 15px;
+      max-width: 600px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: #bdd3e8;
+    }
+
+    .notice-strip {
+      background: var(--alert-50);
+      border-bottom: 1px solid var(--alert-border);
+      padding: 12px 0;
+    }
+    .notice-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .notice-badge {
+      flex-shrink: 0;
+      background: var(--alert-700);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 2px;
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+    .notice-text {
+      margin: 0;
+      color: var(--ink-900);
+    }
+
+    
+    /* Campus Life Video */
+    .video-section {
+      padding: 40px 0;
+      background: var(--tide-50);
+      border-bottom: 1px solid var(--border);
+    }
+    .video-shell {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy-900);
+      padding: 18px;
+    }
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--navy-950);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .video-ctrl-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .video-toggle-btn {
+      background: var(--navy-900);
+      color: var(--white);
+      border: 1px solid var(--navy-900);
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .video-toggle-btn:hover { background: var(--navy-800); }
+    .video-meta-text {
+      font-size: 12.5px;
+      color: var(--ink-500);
+    }
+    .a11y-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy-800);
+      background: var(--tide-100);
+      border: 1px solid var(--tide-200);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+    .video-transcript {
+      margin-top: 12px;
+      background: var(--tide-50);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-700);
+    }
+    .video-transcript summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .video-transcript p {
+      margin: 8px 0 0;
+    }
+
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-alt {
+      background: var(--tide-50);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy-900);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      color: var(--navy-900);
+      letter-spacing: 0.04em;
+    }
+    .section-en {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-500);
+      text-transform: uppercase;
+    }
+
+    .president-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy-900);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .motto-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-600);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .motto-text {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin: 0 0 14px;
+      letter-spacing: 0.06em;
+    }
+    .president-body {
+      margin: 0 0 14px;
+      color: var(--ink-700);
+      font-size: 15px;
+    }
+    .president-sign {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+    .seal-box {
+      width: 96px;
+      height: 96px;
+      border: 1px solid var(--border);
+      background: var(--tide-50);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      color: var(--navy-900);
+      font-family: var(--font-serif);
+      font-size: 12px;
+    }
+
+    
+    .history-block {
+      margin-top: 22px;
+    }
+    .history-subhead {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--navy-900);
+      letter-spacing: 0.04em;
+    }
+    .history-note {
+      font-size: 12.5px;
+      color: var(--ink-500);
+      display: block;
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--ink-700);
+      font-size: 13px;
+      padding: 6px 13px;
+      border-radius: 2px;
+    }
+    .tab-btn.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+      font-weight: 600;
+    }
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+    .news-item {
+      display: grid;
+      grid-template-columns: 108px 92px 1fr;
+      gap: 10px 14px;
+      align-items: baseline;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .news-date {
+      color: var(--ink-500);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+    .news-cat {
+      display: inline-block;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: var(--tide-100);
+      color: var(--navy-800);
+      border: 1px solid var(--tide-200);
+    }
+    .news-title {
+      color: var(--ink-900);
+    }
+    .pdf-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--alert-700);
+      border: 1px solid var(--alert-border);
+      background: var(--alert-50);
+      padding: 0 5px;
+      margin-left: 6px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+    .empty-msg {
+      padding: 18px 8px;
+      color: var(--ink-500);
+      font-size: 13.5px;
+    }
+
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .faculty-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy-800);
+      padding: 18px 20px;
+    }
+    .faculty-card.wip {
+      border-top-color: var(--ink-500);
+      background: #fbfcfd;
+    }
+    .faculty-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-500);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .faculty-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--navy-900);
+    }
+    .faculty-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-700);
+    }
+
+    .campus-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .info-dl {
+      margin: 0;
+      border-top: 1px solid var(--border);
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .info-row dt {
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .info-row dd {
+      margin: 0;
+      color: var(--ink-700);
+    }
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+    .map-caption {
+      font-size: 12px;
+      color: var(--ink-500);
+      margin: 8px 0 0;
+    }
+
+    .ir-note {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-500);
+    }
+    .ir-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .ir-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .ir-table th, .ir-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .ir-table th {
+      background: var(--tide-100);
+      color: var(--navy-900);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ir-table tr:last-child td { border-bottom: none; }
+    .status-wip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 2px;
+      background: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid #e4d4ad;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      background: var(--navy-950);
+      color: #c7d6e6;
+      padding: 40px 0 28px;
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--white);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .footer-addr {
+      margin: 0;
+      font-size: 12.5px;
+      color: #a9bfd6;
+      line-height: 1.65;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 10px 16px;
+      align-content: start;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #c7d6e6;
+      text-align: left;
+      padding: 2px 0;
+      font-size: 12.5px;
+    }
+    .footer-links button:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+    .footer-bottom {
+      padding-top: 18px;
+      font-size: 12px;
+      color: #93acc5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fictional-disclaimer {
+      color: #d7e4f2;
+      background: rgba(255,255,255,0.06);
+      border-left: 3px solid var(--gold-600);
+      padding: 8px 12px;
+      margin: 0;
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      max-width: 340px;
+      background: var(--navy-950);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-left: 4px solid var(--gold-600);
+      padding: 12px 15px;
+      font-size: 13px;
+      border-radius: 3px;
+      box-shadow: 0 8px 24px rgba(12, 31, 53, 0.28);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .global-nav { display: none; }
+      .menu-toggle { display: inline-block; }
+      .campus-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .president-card { grid-template-columns: 1fr; }
+      .seal-box { width: auto; height: auto; flex-direction: row; gap: 10px; justify-content: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 15px; }
+      .brand-title { font-size: 17px; }
+      .brand-sub { font-size: 9px; }
+      .hero-inner { padding: 38px 0 36px; }
+      .news-item { grid-template-columns: 96px 1fr; gap: 4px 10px; }
+      .news-title { grid-column: 1 / -1; }
+      .info-row { grid-template-columns: 1fr; gap: 3px; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="util-bar">
+    <div class="container util-inner">
+      <div class="audience-nav" aria-label="対象者別入口">
+        <button type="button" data-wip="受験生の方へ：入学者選抜要項は設立準備室にて審議中です。">受験生の方</button>
+        <button type="button" data-wip="在学生の方へ：学内ポータル・履修登録システムは開学後に稼働予定です。">在学生の方</button>
+        <button type="button" data-wip="研究者・企業の方へ：共同研究窓口は第2弾以降の増築で開設予定です。">研究者・企業の方</button>
+        <button type="button" data-wip="卒業生・一般の方へ：まだ第1期生が入学していないため、卒業生は0名です。">卒業生・一般の方</button>
+      </div>
+      <div class="util-right">
+        <span class="ver-pill">BUILD v0.4</span>
+        <button type="button" class="lang-btn" data-wip="Minami-Hayama University of Science — English pages are under preparation.">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg width="42" height="42" viewBox="0 0 48 48" role="img" aria-label="南葉山科学大学 校章">
+          <rect x="2" y="2" width="44" height="44" rx="6" fill="#122c4a" stroke="#9a7b3c" stroke-width="2"/>
+          <path d="M9 30 L21 15 L31 27 L35 22 L40 30 Z" fill="none" stroke="#dce8f2" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M8 35 Q16 31 24 35 T40 35" fill="none" stroke="#9a7b3c" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="33" cy="14" r="2.5" fill="#9a7b3c"/>
+        </svg>
+        <div>
+          <div class="brand-title">南葉山科学大学</div>
+          <div class="brand-sub">MINAMI-HAYAMA UNIVERSITY OF SCIENCE</div>
+        </div>
+      </a>
+
+      <nav class="global-nav" aria-label="グローバルナビゲーション">
+        <a href="#about">大学概要</a>
+        <a href="#faculties">学部・大学院</a>
+        <a href="#ir">研究・IR</a>
+        <a href="#news">入試・お知らせ</a>
+        <a href="#campus">キャンパス</a>
+        <a href="#footer">国際・社会連携</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">メニュー</button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="モバイルナビゲーション">
+      <a href="#about">大学概要</a>
+      <a href="#faculties">学部・大学院</a>
+      <a href="#ir">研究・IR</a>
+      <a href="#news">入試・お知らせ</a>
+      <a href="#campus">キャンパス</a>
+      <a href="#footer">国際・社会連携</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="hero-bg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 320 L220 210 L360 280 L590 155 L760 260 L980 185 L1200 285 L1200 420 L0 420 Z" fill="#295584"/>
+        <path d="M0 355 Q150 325 300 355 T600 355 T900 355 T1200 355 L1200 420 L0 420 Z" fill="#0c1f35"/>
+        <circle cx="960" cy="96" r="36" fill="none" stroke="#9a7b3c" stroke-width="1.5"/>
+      </svg>
+      <div class="container hero-inner">
+        <div class="hero-kicker">Founding Spirit / 建学の精神</div>
+        <h1>ほどほどを、きわめる。</h1>
+        <p class="hero-lead">急ぐな。まず海を見ろ。相模湾と上山口の緑のあいだ、海抜35メートルの静かな斜面から、ちょうどよい加減を探求する理系大学です。</p>
+        <div class="hero-meta">
+          <span>所在地：神奈川県三浦郡葉山町下山口（潮見ヶ丘キャンパス）</span>
+          <span>公開状態：設立準備室 Ver 0.4</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice-strip" role="region" aria-label="重要なお知らせ">
+      <div class="container notice-box">
+        <span class="notice-badge">重要</span>
+        <p class="notice-text">
+          夏季および週末の国道134号線渋滞に伴う「134号線・潮風遅延届」の様式は現在事務部にて整備中です。
+          <span class="pdf-tag">PDF準備中</span>
+        </p>
+      </div>
+    </div>
+
+    
+    <section class="video-section" id="campus-video" aria-label="キャンパスライフ紹介映像">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">キャンパスライフ紹介映像</h2>
+          <span class="section-en">Campus Life Movie</span>
+        </div>
+        <div class="video-shell">
+          <div class="video-stage">
+            <video id="campusVideo" autoplay muted loop playsinline preload="metadata" aria-describedby="videoSummaryText">
+              <source src="assets/campus-life.mp4" type="video/mp4">
+              お使いのブラウザは動画再生に対応していません。下の「動画のテキスト要約」をご覧ください。
+            </video>
+          </div>
+          <div class="video-controls-bar">
+            <div class="video-ctrl-left">
+              <button type="button" class="video-toggle-btn" id="videoToggleBtn" aria-pressed="false">一時停止</button>
+              <button type="button" class="video-toggle-btn" id="videoMuteBtn" aria-pressed="true">音声ON</button>
+              <span class="video-meta-text" id="videoStatusText">自動再生中（ミュート・約15秒ループ）</span>
+            </div>
+            <span class="a11y-badge">JIS X 8341-3 配慮：停止ボタン・文字要約付</span>
+          </div>
+          <details class="video-transcript">
+            <summary>動画のテキスト要約（文字情報）</summary>
+            <p id="videoSummaryText">
+              南葉山科学大学 潮見ヶ丘キャンパスの紹介映像（約15秒・音声あり／初期状態ミュート）。冒頭「南葉山科学大学　学びの海へ。」のテロップとともに、研究棟テラスを語り合いながら歩く学生たち、奥の芝生広場で稽古に励む力士たちの姿、そして相模湾と緑の丘のパノラマを1カットで映し出します。後半は海風に髪がなびく学生のアップ（背景の芝生では力士が黙々とてっぽう稽古を継続）へ切り替わり、「どこまでも、広がる。」のコピーで締めくくります。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">新着情報・お知らせ</h2>
+          <span class="section-en">News &amp; Topics</span>
+        </div>
+        <div class="tabs" id="newsTabs" role="tablist" aria-label="ニュースカテゴリ"></div>
+        <ul class="news-list" id="newsList"></ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">建学の精神・学長挨拶・歴代学長</h2>
+          <span class="section-en">Message from the President &amp; History</span>
+        </div>
+        <article class="president-card">
+          <div>
+            <div class="motto-label">建学の精神</div>
+            <p class="motto-text">ほどほどを、きわめる。</p>
+            <p class="president-body">
+              急ぐな。まず海を見ろ。初代・道原伯陽先生が就任3日目に「机に向かうより自分でプリンを焼いたほうが道に近い」と去ってから、思いがけず舵を取ることになりました。南葉山科学大学は、成果を競うより、潮の満ち引きのようにちょうどよい加減を探すための大学です。海と山のあいだで、今日もほどほどに研究しています。
+            </p>
+            <p class="president-sign">南葉山科学大学 第2代学長　葉山丸 海平（はやままる・かいへい）</p>
+          </div>
+          <div class="seal-box" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="#9a7b3c" stroke-width="1.5"/>
+              <path d="M9 21 Q18 15 27 21" fill="none" stroke="#122c4a" stroke-width="1.8"/>
+              <circle cx="18" cy="13" r="2.2" fill="#122c4a"/>
+            </svg>
+            <span>学長室</span>
+          </div>
+        </article>
+
+        <div class="history-block">
+          <h3 class="history-subhead">歴代学長</h3>
+          <div class="ir-table-wrap">
+            <table class="ir-table">
+              <thead>
+                <tr>
+                  <th>代</th>
+                  <th>氏名</th>
+                  <th>在任期間</th>
+                  <th>備考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>初代</th>
+                  <td>道原 伯陽（みちはら・はくよう）</td>
+                  <td>就任1日目〜3日目（在任：3日間）</td>
+                  <td>
+                    一身上の都合により辞職
+                    <span class="history-note">※学長室で口にした地元名物の耐熱ビーカー入り焼きプリンの旨さに感激し、自ら理想のプリンを焼くため製菓研究へ転身。退任時に『道徳経』第九章「功遂げて身退くは、天の道なり」を残す。</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th>第2代（現職）</th>
+                  <td>葉山丸 海平（はやままる・かいへい）</td>
+                  <td>4日目〜現在</td>
+                  <td>
+                    専門：沿岸海洋学・潮風工学
+                    <span class="history-note">日課：毎朝の潮位表チェックと長者ヶ崎の夕日観測。</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faculties">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">学部・研究科（設置構想）</h2>
+          <span class="section-en">Academics</span>
+        </div>
+        <div class="faculty-grid" id="facultyGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="campus">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">南葉山キャンパス・アクセス</h2>
+          <span class="section-en">Campus &amp; Access</span>
+        </div>
+        <div class="campus-grid">
+          <dl class="info-dl">
+            <div class="info-row">
+              <dt>所在地</dt>
+              <dd>〒240-0116 神奈川県三浦郡葉山町下山口 0-0-0<br>通称：南葉山・潮見ヶ丘キャンパス（海抜35m斜面）</dd>
+            </div>
+            <div class="info-row">
+              <dt>公共交通</dt>
+              <dd>葉山町に鉄道駅はありません。JR「逗子駅」または京急「逗子・葉山駅」南口1番のりばより、京急バス〔逗5・逗6・逗7〕系統で約15〜18分、「南葉山科学大学前」下車すぐ。</dd>
+            </div>
+            <div class="info-row">
+              <dt>通学・遅延</dt>
+              <dd>駐車場が狭小のため自動車通学は原則不可（バス・自転車推奨）。</dd>
+            </div>
+            <div class="info-row">
+              <dt>周辺環境</dt>
+              <dd>海側は長者ヶ崎・大浜の磯と夕日（空きコマの磯観察可）、山側は上山口の棚田。大型モールやチェーン居酒屋はなく、夜は何もないので研究か星を見るしかない環境です。</dd>
+            </div>
+            <div class="info-row">
+              <dt>学食・福利厚生</dt>
+              <dd>第1食堂「潮見ダイニング」（学生ホール2F・海側カウンターから長者ヶ崎と相模湾を一望）。名物は目盛り付き<strong>耐熱ビーカー入り焼きプリン</strong>（ほろ苦カラメル／洗浄済みビーカー返却で100円キャッシュバック）。※学食ビーカーの実験室への持ち込み・試薬計量への転用を禁ず。</dd>
+            </div>
+
+          </dl>
+
+          <div class="map-card">
+            <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="南葉山・潮見ヶ丘キャンパス模式図">
+              <rect width="420" height="250" fill="#eef4f9"/>
+              <path d="M0 140 Q95 125 180 155 T340 185 L420 195 L420 250 L0 250 Z" fill="#bfd6ea"/>
+              <text x="26" y="218" fill="#1c3f66" font-size="12" font-weight="700">相模湾（長者ヶ崎・大浜方面）</text>
+              <path d="M120 0 L420 0 L420 120 Q300 95 215 110 T120 0 Z" fill="#dce7df"/>
+              <text x="262" y="34" fill="#355240" font-size="11" font-weight="700">上山口・棚田エリア</text>
+              <path d="M0 128 Q130 112 245 148 T420 176" fill="none" stroke="#9a7b3c" stroke-width="4"/>
+              <text x="16" y="118" fill="#7c6028" font-size="11" font-weight="700">国道134号（夏季渋滞区間）</text>
+              <circle cx="195" cy="134" r="5" fill="#122c4a"/>
+              <text x="118" y="156" fill="#122c4a" font-size="10.5" font-weight="700">南葉山科学大学前</text>
+              <rect x="206" y="64" width="124" height="44" rx="4" fill="#122c4a" stroke="#9a7b3c" stroke-width="2"/>
+              <text x="268" y="83" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">潮見ヶ丘キャンパス</text>
+              <text x="268" y="99" fill="#cfe0f0" font-size="10" text-anchor="middle">海抜35m・斜面校舎</text>
+              <line x1="198" y1="130" x2="230" y2="108" stroke="#122c4a" stroke-width="1.6" stroke-dasharray="3 3"/>
+            </svg>
+            <p class="map-caption">※キャンパス周辺概念図。逗子方面からバスで南下し、国道134号から山側へ少し登る立地です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ir">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">大学基礎データ・教育情報の公表（IR）</h2>
+          <span class="section-en">Institutional Research &amp; Disclosure</span>
+        </div>
+        <p class="ir-note">学校教育法施行規則第172条の2に基づく教育情報公表枠（設立準備中のため、未確定項目は「準備中」または「不明」としています）。</p>
+        <div class="ir-table-wrap">
+          <table class="ir-table">
+            <thead>
+              <tr>
+                <th>法定公表区分</th>
+                <th>掲載内容・現在値</th>
+                <th>公開状況</th>
+              </tr>
+            </thead>
+            <tbody id="irTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">南葉山科学大学</p>
+          <p class="footer-addr">
+            〒240-0116 神奈川県三浦郡葉山町下山口 0-0-0<br>
+            設立準備室 事務局（総務・広報・情報システム課）<br>
+            受付時間：平日 9:00〜17:00（ただし潮風が強い日は短縮あり）
+          </p>
+        </div>
+        <div class="footer-links" aria-label="事務・法定リンク">
+          <button type="button" data-wip="情報公開：現在、議事要旨の書式を検討中です（PDF準備中）。">情報公開</button>
+          <button type="button" data-wip="規程集：大学学則および諸規程を起案中です（PDF準備中）。">学則・規程集</button>
+          <button type="button" data-wip="調達情報：現在公告中の一般競争入札はありません。">調達情報（入札公告）</button>
+          <button type="button" data-wip="採用情報：第2弾以降、ゲスト教授陣を順次公募・招聘予定です。">教職員採用情報</button>
+          <button type="button" data-wip="法人情報：設立準備室段階のため中期計画は未策定です。">法人情報・中期計画</button>
+          <button type="button" data-wip="事務部お問い合わせ：お問い合わせ窓口は準備中です。">事務部お問い合わせ</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="fictional-disclaimer">※南葉山科学大学は創作上の架空の大学です。実在の大学・自治体・交通機関・企業・店舗・施設とは一切関係ありません。</p>
+        <div>&copy; Minami-Hayama University of Science (Fictional) — Build v0.4</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SITE_DATA = {
+      version: "0.4",
+      newsCategories: ["すべて", "お知らせ", "研究成果", "イベント", "入試"],
+      news: [
+        {
+          date: "2026.12.22",
+          category: "お知らせ",
+          title: "臨時学長選考会議の開催結果および第2代学長（葉山丸 海平）の就任について",
+          pdf: true
+        },
+        {
+          date: "2026.12.22",
+          category: "お知らせ",
+          title: "潮見ヶ丘キャンパスライフ紹介映像（試作1本目・音声なし）をトップページに掲載しました",
+          pdf: false
+        },
+        {
+          date: "2026.12.22",
+          category: "お知らせ",
+          title: "南葉山科学大学 設立準備室 公式Webサイト（Ver 0.1）を開設しました",
+          pdf: false
+        },
+        {
+          date: "2026.12.22",
+          category: "お知らせ",
+          title: "学部・研究科の設置構想について（第2弾以降、1枠ずつ順次公開予定）",
+          pdf: true
+        },
+        {
+          date: "2026.12.22",
+          category: "入試",
+          title: "令和9年度 入学者選抜要項の公開時期について（現在審議中）",
+          pdf: true
+        }
+      ],
+      faculties: [
+        {
+          status: "第2弾で開設予定",
+          name: "第1学域（名称検討中）",
+          desc: "小規模理系大学として1〜3学域・1〜2研究科の規模を想定。設立準備室およびゲスト教授陣の寄稿にあわせて1枠ずつ増築します。",
+          wip: true
+        },
+        {
+          status: "第2弾以降で開設予定",
+          name: "附属研究所・センター群（準備中）",
+          desc: "海抜35mの斜面と静かな夜を活かした研究ユニット・学生相談センターを順次設置予定です。",
+          wip: true
+        }
+      ],
+      irRows: [
+        { item: "3つのポリシー（DP / CP / AP）", value: "建学の精神のみ策定済み。各学域のポリシーは未策定。", status: "準備中", pdf: true },
+        { item: "教員数・研究業績", value: "第2代学長 1名（葉山丸 海平／初代学長は在任3日間にて辞職）。専任教員・ゲスト教授は順次着任予定。", status: "準備中", pdf: false },
+        { item: "入学者選抜・収容定員・在学者数", value: "不明（開学準備中のため在学者 0名）", status: "不明", pdf: false },
+        { item: "卒業者数・進路・留学生数", value: "不明（第1期生入学前）", status: "不明", pdf: false },
+        { item: "学位授与状況（令和7年4月施行改正対応枠）", value: "該当実績なし（開学後に年度別公表予定）", status: "準備中", pdf: true }
+      ]
+    };
+
+    (function init() {
+      const newsTabsEl = document.getElementById("newsTabs");
+      const newsListEl = document.getElementById("newsList");
+      const facultyGridEl = document.getElementById("facultyGrid");
+      const irTableBodyEl = document.getElementById("irTableBody");
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      const toast = document.getElementById("toast");
+
+      let activeCategory = "すべて";
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 3600);
+      }
+
+      function renderNewsTabs() {
+        newsTabsEl.innerHTML = "";
+        SITE_DATA.newsCategories.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn" + (cat === activeCategory ? " active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(cat === activeCategory));
+          btn.textContent = cat;
+          btn.addEventListener("click", function () {
+            activeCategory = cat;
+            
+      const campusVideo = document.getElementById("campusVideo");
+      const videoToggleBtn = document.getElementById("videoToggleBtn");
+      const videoStatusText = document.getElementById("videoStatusText");
+
+      function syncVideoUi() {
+        if (!campusVideo || !videoToggleBtn || !videoStatusText) return;
+        const paused = campusVideo.paused;
+        videoToggleBtn.textContent = paused ? "再生する" : "一時停止";
+        videoToggleBtn.setAttribute("aria-pressed", String(paused));
+        videoStatusText.textContent = paused
+          ? "一時停止中（音声なし・6秒ループ／試作1本目）"
+          : "自動再生中（ミュート・約15秒ループ）";
+      }
+
+      if (campusVideo && videoToggleBtn) {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          campusVideo.pause();
+        }
+        syncVideoUi();
+        campusVideo.addEventListener("play", syncVideoUi);
+        campusVideo.addEventListener("pause", syncVideoUi);
+        videoToggleBtn.addEventListener("click", function () {
+          if (campusVideo.paused) {
+            campusVideo.play().catch(function () {});
+          } else {
+            campusVideo.pause();
+          }
+          syncVideoUi();
+        });
+      }
+
+      const videoMuteBtn = document.getElementById("videoMuteBtn");
+      const campusVideoEl = document.getElementById("campusVideo");
+      if (videoMuteBtn && campusVideoEl) {
+        videoMuteBtn.addEventListener("click", function () {
+          campusVideoEl.muted = !campusVideoEl.muted;
+          videoMuteBtn.textContent = campusVideoEl.muted ? "音声ON" : "ミュート";
+          videoMuteBtn.setAttribute("aria-pressed", String(campusVideoEl.muted));
+        });
+      }
+
+      renderNewsTabs();
+            renderNewsList();
+          });
+          newsTabsEl.appendChild(btn);
+        });
+      }
+
+      function renderNewsList() {
+        newsListEl.innerHTML = "";
+        const items = activeCategory === "すべて"
+          ? SITE_DATA.news
+          : SITE_DATA.news.filter(function (n) { return n.category === activeCategory; });
+
+        if (!items.length) {
+          const li = document.createElement("li");
+          li.className = "empty-msg";
+          li.textContent = "このカテゴリの掲載情報は現在ありません（順次増築予定）。";
+          newsListEl.appendChild(li);
+          return;
+        }
+
+        items.forEach(function (item) {
+          const li = document.createElement("li");
+          li.className = "news-item";
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "news-date";
+          dateSpan.textContent = item.date;
+
+          const catSpan = document.createElement("span");
+          catSpan.className = "news-cat";
+          catSpan.textContent = item.category;
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "news-title";
+          titleSpan.textContent = item.title;
+
+          if (item.pdf) {
+            const pdfSpan = document.createElement("span");
+            pdfSpan.className = "pdf-tag";
+            pdfSpan.textContent = "PDF準備中";
+            titleSpan.appendChild(pdfSpan);
+          }
+
+          li.appendChild(dateSpan);
+          li.appendChild(catSpan);
+          li.appendChild(titleSpan);
+          newsListEl.appendChild(li);
+        });
+      }
+
+      function renderFaculties() {
+        facultyGridEl.innerHTML = "";
+        SITE_DATA.faculties.forEach(function (f) {
+          const card = document.createElement("div");
+          card.className = "faculty-card" + (f.wip ? " wip" : "");
+
+          const statusEl = document.createElement("div");
+          statusEl.className = "faculty-status";
+          statusEl.textContent = f.status;
+
+          const h3 = document.createElement("h3");
+          h3.textContent = f.name;
+
+          const p = document.createElement("p");
+          p.textContent = f.desc;
+
+          card.appendChild(statusEl);
+          card.appendChild(h3);
+          card.appendChild(p);
+          facultyGridEl.appendChild(card);
+        });
+      }
+
+      function renderIr() {
+        irTableBodyEl.innerHTML = "";
+        SITE_DATA.irRows.forEach(function (row) {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = row.item;
+
+          const tdVal = document.createElement("td");
+          tdVal.textContent = row.value;
+          if (row.pdf) {
+            const pdfSpan = document.createElement("span");
+            pdfSpan.className = "pdf-tag";
+            pdfSpan.textContent = "PDF準備中";
+            tdVal.appendChild(pdfSpan);
+          }
+
+          const tdStat = document.createElement("td");
+          const badge = document.createElement("span");
+          badge.className = "status-wip";
+          badge.textContent = row.status;
+          tdStat.appendChild(badge);
+
+          tr.appendChild(th);
+          tr.appendChild(tdVal);
+          tr.appendChild(tdStat);
+          irTableBodyEl.appendChild(tr);
+        });
+      }
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = mobileNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.querySelectorAll("[data-wip]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showToast(btn.getAttribute("data-wip"));
+        });
+      });
+
+      renderNewsTabs();
+      renderNewsList();
+      renderFaculties();
+      renderIr();
+    })();
+  </script>
+</body>
+</html>
