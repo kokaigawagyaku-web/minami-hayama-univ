@@ -1134,39 +1134,9 @@
       .sec-feature { grid-template-columns: 1fr; }
     }
 
-    /* ボードゲーム学群 チェス学類 */
-    .chess-lead { margin: 0 0 22px; color: #334e68; font-size: 0.97rem; line-height: 1.85; }
-    .chess-lead a { font-weight: 700; text-decoration: underline; }
-    .chess-subhead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 28px 0 14px; font-size: 1.05rem; color: var(--navy-900); }
-    .chess-subhead:first-of-type { margin-top: 0; }
-    .chess-subhead .chess-count { font-size: 0.82rem; font-weight: 600; color: var(--ink-500, #627d98); }
-    .chess-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .chess-card { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--navy-800); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(15,32,52,0.05); }
-    .chess-thumb { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #0f2034; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; }
-    .chess-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease, opacity .25s ease; }
-    .chess-thumb:hover img, .chess-thumb:focus-visible img { transform: scale(1.03); opacity: .9; }
-    .chess-thumb:focus-visible { outline: 3px solid #9a7b3c; outline-offset: -3px; }
-    .chess-play { position: absolute; left: 50%; top: 50%; width: 54px; height: 38px; transform: translate(-50%, -50%); background: rgba(18,44,74,.86); border-radius: 9px; }
-    .chess-play::after { content: ""; position: absolute; left: 21px; top: 10px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
-    .chess-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .chess-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .chess-meta { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: #627d98; font-variant-numeric: tabular-nums; }
-    .chess-badge { font-size: 0.7rem; font-weight: 700; color: #fff; background: #9a7b3c; border-radius: 3px; padding: 1px 6px; }
-    .chess-title { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--navy-950); overflow-wrap: anywhere; }
-    .chess-link { margin-top: auto; font-size: 0.84rem; font-weight: 700; align-self: flex-start; }
-    .chess-link::after { content: " ↗"; }
-    .chess-shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .chess-card-short .chess-thumb { aspect-ratio: 9 / 16; }
-    .chess-card-short .chess-thumb img { object-fit: cover; }
     .faculty-card .faculty-more { display: inline-block; margin-top: 10px; font-size: 0.86rem; font-weight: 700; }
-    @media (max-width: 960px) {
-      .chess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .chess-shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      .chess-grid { grid-template-columns: minmax(0, 1fr); }
-      .chess-shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    }
+    .news-title .news-link { color: var(--navy-800); text-decoration: underline; text-underline-offset: 2px; }
+    .news-title .news-link:hover { color: var(--navy-950); }
   </style>
 </head>
 <body>
@@ -1461,374 +1431,6 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="chess-college" aria-label="ボードゲーム学群 チェス学類">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">ボードゲーム学群 チェス学類</h2>
-          <span class="section-en">School of Board Games — College of Chess</span>
-        </div>
-        <p class="chess-lead">盤上の意思決定・戦術構造・エンドゲーム理論を探究する学類です。英語解説と日本語字幕による公開講義をYouTubeチャンネル「<a href="https://www.youtube.com/@StudioAminor" target="_blank" rel="noopener noreferrer">StudioAm</a>」で配信しています。<strong>チェスを学びながら英語も学べる！</strong> サムネイルを押すとその場で再生できます。</p>
-        <h3 class="chess-subhead">公開講義・解説動画 <span class="chess-count">全24本</span></h3>
-        <div class="chess-grid" id="chessVideoGrid">
-          <article class="chess-card" data-video-id="RiOIfHBJnWk">
-            <button type="button" class="chess-thumb" data-embed="RiOIfHBJnWk" aria-label="動画を再生：Pirc Czech Improvement Plan｜ピルツ・チェコ改善計画">
-              <img src="https://i.ytimg.com/vi/RiOIfHBJnWk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-12-11">2026.12.11</time></div>
-              <h4 class="chess-title">Pirc Czech Improvement Plan｜ピルツ・チェコ改善計画</h4>
-              <a class="chess-link" href="https://youtu.be/RiOIfHBJnWk" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="33kkYhGbqdY">
-            <button type="button" class="chess-thumb" data-embed="33kkYhGbqdY" aria-label="動画を再生：Start With the Endgame #8: The Lucena Position｜エンドゲームから始めるチェス上達 #8 ルセナ">
-              <img src="https://i.ytimg.com/vi/33kkYhGbqdY/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-12-08">2026.12.08</time></div>
-              <h4 class="chess-title">Start With the Endgame #8: The Lucena Position｜エンドゲームから始めるチェス上達 #8 ルセナ</h4>
-              <a class="chess-link" href="https://youtu.be/33kkYhGbqdY" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="j5huWUjCA4U">
-            <button type="button" class="chess-thumb" data-embed="j5huWUjCA4U" aria-label="動画を再生：Start With the Endgame #7: Pawn Breaks｜エンドゲームから始めるチェス上達 #7 ポーンブレイク">
-              <img src="https://i.ytimg.com/vi/j5huWUjCA4U/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-12-08">2026.12.08</time></div>
-              <h4 class="chess-title">Start With the Endgame #7: Pawn Breaks｜エンドゲームから始めるチェス上達 #7 ポーンブレイク</h4>
-              <a class="chess-link" href="https://youtu.be/j5huWUjCA4U" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="8c1gNzrn-rg">
-            <button type="button" class="chess-thumb" data-embed="8c1gNzrn-rg" aria-label="動画を再生：Crushing with the Colle System｜圧倒のコーレシステム">
-              <img src="https://i.ytimg.com/vi/8c1gNzrn-rg/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-12-08">2026.12.08</time></div>
-              <h4 class="chess-title">Crushing with the Colle System｜圧倒のコーレシステム</h4>
-              <a class="chess-link" href="https://youtu.be/8c1gNzrn-rg" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="1o2tcaV_f5g">
-            <button type="button" class="chess-thumb" data-embed="1o2tcaV_f5g" aria-label="動画を再生：Start With the Endgame #6: Key Squares｜エンドゲームから始めるチェス上達 #6 キースクエア">
-              <img src="https://i.ytimg.com/vi/1o2tcaV_f5g/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-12-08">2026.12.08</time></div>
-              <h4 class="chess-title">Start With the Endgame #6: Key Squares｜エンドゲームから始めるチェス上達 #6 キースクエア</h4>
-              <a class="chess-link" href="https://youtu.be/1o2tcaV_f5g" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="xv86BjGQwSo">
-            <button type="button" class="chess-thumb" data-embed="xv86BjGQwSo" aria-label="動画を再生：Start With the Endgame #5: Triangulation｜エンドゲームから始めるチェス上達 #5 トライアンギュレーション">
-              <img src="https://i.ytimg.com/vi/xv86BjGQwSo/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-12-08">2026.12.08</time></div>
-              <h4 class="chess-title">Start With the Endgame #5: Triangulation｜エンドゲームから始めるチェス上達 #5 トライアンギュレーション</h4>
-              <a class="chess-link" href="https://youtu.be/xv86BjGQwSo" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="d1Wpwg5HvkU">
-            <button type="button" class="chess-thumb" data-embed="d1Wpwg5HvkU" aria-label="動画を再生：Start With the Endgame #4: The Opposition, Part 2｜エンドゲームから始めるチェス上達 #4 オポジション その2">
-              <img src="https://i.ytimg.com/vi/d1Wpwg5HvkU/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-30">2026.11.30</time></div>
-              <h4 class="chess-title">Start With the Endgame #4: The Opposition, Part 2｜エンドゲームから始めるチェス上達 #4 オポジション その2</h4>
-              <a class="chess-link" href="https://youtu.be/d1Wpwg5HvkU" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="1K_wAoVGqUE">
-            <button type="button" class="chess-thumb" data-embed="1K_wAoVGqUE" aria-label="動画を再生：Start With the Endgame #3: The Opposition, Part 1｜エンドゲームから始めるチェス上達 #3 オポジション その1">
-              <img src="https://i.ytimg.com/vi/1K_wAoVGqUE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-30">2026.11.30</time></div>
-              <h4 class="chess-title">Start With the Endgame #3: The Opposition, Part 1｜エンドゲームから始めるチェス上達 #3 オポジション その1</h4>
-              <a class="chess-link" href="https://youtu.be/1K_wAoVGqUE" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="ue67cYzBYXM">
-            <button type="button" class="chess-thumb" data-embed="ue67cYzBYXM" aria-label="動画を再生：Start With the Endgame #2: The Square of the Pawn｜エンドゲームから始めるチェス上達 #2 ポーンの正方形">
-              <img src="https://i.ytimg.com/vi/ue67cYzBYXM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-30">2026.11.30</time></div>
-              <h4 class="chess-title">Start With the Endgame #2: The Square of the Pawn｜エンドゲームから始めるチェス上達 #2 ポーンの正方形</h4>
-              <a class="chess-link" href="https://youtu.be/ue67cYzBYXM" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="AJdNV2fV4E8">
-            <button type="button" class="chess-thumb" data-embed="AJdNV2fV4E8" aria-label="動画を再生：Start With the Endgame #1: The King Is a Fighting Piece｜エンドゲームから始めるチェス上達 #1 キングは戦う駒">
-              <img src="https://i.ytimg.com/vi/AJdNV2fV4E8/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-29">2026.11.29</time></div>
-              <h4 class="chess-title">Start With the Endgame #1: The King Is a Fighting Piece｜エンドゲームから始めるチェス上達 #1 キングは戦う駒</h4>
-              <a class="chess-link" href="https://youtu.be/AJdNV2fV4E8" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="jitFQ84COaY">
-            <button type="button" class="chess-thumb" data-embed="jitFQ84COaY" aria-label="動画を再生：Road to 1800: 4 Years of Chess.com Rapid｜1800への道 あと一勝 チェス4年の歩み">
-              <img src="https://i.ytimg.com/vi/jitFQ84COaY/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-24">2026.11.24</time></div>
-              <h4 class="chess-title">Road to 1800: 4 Years of Chess.com Rapid｜1800への道 あと一勝 チェス4年の歩み</h4>
-              <a class="chess-link" href="https://youtu.be/jitFQ84COaY" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="R6NVHO6ocPk">
-            <button type="button" class="chess-thumb" data-embed="R6NVHO6ocPk" aria-label="動画を再生：Pawn Endgame: Blunder · Only Move · Stalemate｜ポーンエンドゲーム 大悪手・唯一の手・ステイルメイト">
-              <img src="https://i.ytimg.com/vi/R6NVHO6ocPk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-23">2026.11.23</time></div>
-              <h4 class="chess-title">Pawn Endgame: Blunder · Only Move · Stalemate｜ポーンエンドゲーム 大悪手・唯一の手・ステイルメイト</h4>
-              <a class="chess-link" href="https://youtu.be/R6NVHO6ocPk" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="iWbdiqkN6-g">
-            <button type="button" class="chess-thumb" data-embed="iWbdiqkN6-g" aria-label="動画を再生：How to Survive a Dangerous Endgame: Queen + Rook｜危ないエンドゲームの生き残り方 クイーン＋ルーク編">
-              <img src="https://i.ytimg.com/vi/iWbdiqkN6-g/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-23">2026.11.23</time></div>
-              <h4 class="chess-title">How to Survive a Dangerous Endgame: Queen + Rook｜危ないエンドゲームの生き残り方 クイーン＋ルーク編</h4>
-              <a class="chess-link" href="https://youtu.be/iWbdiqkN6-g" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="Uz6G8sJcjrw">
-            <button type="button" class="chess-thumb" data-embed="Uz6G8sJcjrw" aria-label="動画を再生：How to Survive a Dangerous Endgame｜危ないエンドゲームの生き残り方">
-              <img src="https://i.ytimg.com/vi/Uz6G8sJcjrw/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-22">2026.11.22</time></div>
-              <h4 class="chess-title">How to Survive a Dangerous Endgame｜危ないエンドゲームの生き残り方</h4>
-              <a class="chess-link" href="https://youtu.be/Uz6G8sJcjrw" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="p76hievCOaM">
-            <button type="button" class="chess-thumb" data-embed="p76hievCOaM" aria-label="動画を再生：Reading Maia&#x27;s Screen: What Every Bar Means｜Maiaの画面の読み方 | Chess.com Rapid 1700→1750">
-              <img src="https://i.ytimg.com/vi/p76hievCOaM/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-18">2026.11.18</time></div>
-              <h4 class="chess-title">Reading Maia&#x27;s Screen: What Every Bar Means｜Maiaの画面の読み方 | Chess.com Rapid 1700→1750</h4>
-              <a class="chess-link" href="https://youtu.be/p76hievCOaM" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="Z7TfXEjF5Gk">
-            <button type="button" class="chess-thumb" data-embed="Z7TfXEjF5Gk" aria-label="動画を再生：Can You Convert Chess Ratings? Lichess vs Chess.com｜チェスのレーティングは換算できる？ | Chess.com Rapid 1700→1750">
-              <img src="https://i.ytimg.com/vi/Z7TfXEjF5Gk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-18">2026.11.18</time></div>
-              <h4 class="chess-title">Can You Convert Chess Ratings? Lichess vs Chess.com｜チェスのレーティングは換算できる？ | Chess.com Rapid 1700→1750</h4>
-              <a class="chess-link" href="https://youtu.be/Z7TfXEjF5Gk" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="Kc2ziz4Xdok">
-            <button type="button" class="chess-thumb" data-embed="Kc2ziz4Xdok" aria-label="動画を再生：Let&#x27;s Try Maia: Human-like Chess AI｜Maiaを使ってみよう | Chess.com Rapid 1700→1750">
-              <img src="https://i.ytimg.com/vi/Kc2ziz4Xdok/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-18">2026.11.18</time></div>
-              <h4 class="chess-title">Let&#x27;s Try Maia: Human-like Chess AI｜Maiaを使ってみよう | Chess.com Rapid 1700→1750</h4>
-              <a class="chess-link" href="https://youtu.be/Kc2ziz4Xdok" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="7SyhGElnCVk">
-            <button type="button" class="chess-thumb" data-embed="7SyhGElnCVk" aria-label="動画を再生：Find the Only Move Under Pressure | Chess.com Rapid 1700→1750　プレッシャーの中で唯一の手を見つけよう">
-              <img src="https://i.ytimg.com/vi/7SyhGElnCVk/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-18">2026.11.18</time></div>
-              <h4 class="chess-title">Find the Only Move Under Pressure | Chess.com Rapid 1700→1750　プレッシャーの中で唯一の手を見つけよう</h4>
-              <a class="chess-link" href="https://youtu.be/7SyhGElnCVk" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="WROeY9H9D6Y">
-            <button type="button" class="chess-thumb" data-embed="WROeY9H9D6Y" aria-label="動画を再生：寝ている駒を働かせよう｜Activate Your Inactive Pieces | Chess.com Rapid 1700→1750">
-              <img src="https://i.ytimg.com/vi/WROeY9H9D6Y/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-16">2026.11.16</time></div>
-              <h4 class="chess-title">寝ている駒を働かせよう｜Activate Your Inactive Pieces | Chess.com Rapid 1700→1750</h4>
-              <a class="chess-link" href="https://youtu.be/WROeY9H9D6Y" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="Kvl-c5J8D9Y">
-            <button type="button" class="chess-thumb" data-embed="Kvl-c5J8D9Y" aria-label="動画を再生：徹底解説 コーレシステム その2｜ポーンチェーンの力｜目指せChess.com Rapid 1750｜Colle System Part 2">
-              <img src="https://i.ytimg.com/vi/Kvl-c5J8D9Y/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-15">2026.11.15</time></div>
-              <h4 class="chess-title">徹底解説 コーレシステム その2｜ポーンチェーンの力｜目指せChess.com Rapid 1750｜Colle System Part 2</h4>
-              <a class="chess-link" href="https://youtu.be/Kvl-c5J8D9Y" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="J0Oc-BFixgs">
-            <button type="button" class="chess-thumb" data-embed="J0Oc-BFixgs" aria-label="動画を再生：徹底解説 コーレシステム｜目指せChess.com Rapid 1750｜Colle System Deep Dive">
-              <img src="https://i.ytimg.com/vi/J0Oc-BFixgs/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-15">2026.11.15</time></div>
-              <h4 class="chess-title">徹底解説 コーレシステム｜目指せChess.com Rapid 1750｜Colle System Deep Dive</h4>
-              <a class="chess-link" href="https://youtu.be/J0Oc-BFixgs" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="YUIsrakA0IA">
-            <button type="button" class="chess-thumb" data-embed="YUIsrakA0IA" aria-label="動画を再生：チェス実戦｜2局のミスから学ぶ｜Chess.com Rapid 1700→1750 | Learning from Two Games | Chess.com Rapid 1700→1750">
-              <img src="https://i.ytimg.com/vi/YUIsrakA0IA/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-14">2026.11.14</time></div>
-              <h4 class="chess-title">チェス実戦｜2局のミスから学ぶ｜Chess.com Rapid 1700→1750 | Learning from Two Games | Chess.com Rapid 1700→1750</h4>
-              <a class="chess-link" href="https://youtu.be/YUIsrakA0IA" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="fXQyo66_LTE">
-            <button type="button" class="chess-thumb" data-embed="fXQyo66_LTE" aria-label="動画を再生：Englund gambitなんかに、もう二度と引っかからないぞ！">
-              <img src="https://i.ytimg.com/vi/fXQyo66_LTE/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-11-01">2026.11.01</time></div>
-              <h4 class="chess-title">Englund gambitなんかに、もう二度と引っかからないぞ！</h4>
-              <a class="chess-link" href="https://youtu.be/fXQyo66_LTE" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card" data-video-id="7M9ufK_AnFU">
-            <button type="button" class="chess-thumb" data-embed="7M9ufK_AnFU" aria-label="動画を再生：Tactics Overload! Queen &amp; Rook Sacrifices to Back Rank Mate/【チェス対局】タクティクス炸裂！怒涛のサクリファイスからバックランクメイトへ/">
-              <img src="https://i.ytimg.com/vi/7M9ufK_AnFU/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-09">2026.05.09</time></div>
-              <h4 class="chess-title">Tactics Overload! Queen &amp; Rook Sacrifices to Back Rank Mate/【チェス対局】タクティクス炸裂！怒涛のサクリファイスからバックランクメイトへ/</h4>
-              <a class="chess-link" href="https://youtu.be/7M9ufK_AnFU" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-        </div>
-        <h3 class="chess-subhead">ショート動画 <span class="chess-count">全8本</span></h3>
-        <div class="chess-shorts" id="chessShortsGrid">
-          <article class="chess-card chess-card-short" data-video-id="TTXNnRRlYBE">
-            <button type="button" class="chess-thumb" data-embed="TTXNnRRlYBE" aria-label="動画を再生：3D chess">
-              <img src="https://i.ytimg.com/vi/TTXNnRRlYBE/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-10-17">2026.10.17</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">3D chess</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/TTXNnRRlYBE" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card chess-card-short" data-video-id="Lv8Ddzb3mzc">
-            <button type="button" class="chess-thumb" data-embed="Lv8Ddzb3mzc" aria-label="動画を再生：Chess Queen Trapped: What I’ve Learnt from My Blunders・・・">
-              <img src="https://i.ytimg.com/vi/Lv8Ddzb3mzc/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-11">2026.05.11</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">Chess Queen Trapped: What I’ve Learnt from My Blunders・・・</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/Lv8Ddzb3mzc" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card chess-card-short" data-video-id="FttbZwdRif0">
-            <button type="button" class="chess-thumb" data-embed="FttbZwdRif0" aria-label="動画を再生：Colle System #chess #colle-system">
-              <img src="https://i.ytimg.com/vi/FttbZwdRif0/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-10">2026.05.10</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">Colle System #chess #colle-system</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/FttbZwdRif0" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card chess-card-short" data-video-id="RRcRsQvluzo">
-            <button type="button" class="chess-thumb" data-embed="RRcRsQvluzo" aria-label="動画を再生：Double Check then Smothered Mate">
-              <img src="https://i.ytimg.com/vi/RRcRsQvluzo/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-09">2026.05.09</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">Double Check then Smothered Mate</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/RRcRsQvluzo" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card chess-card-short" data-video-id="0NtGd_EVMus">
-            <button type="button" class="chess-thumb" data-embed="0NtGd_EVMus" aria-label="動画を再生：Tactics Overload! Queen &amp; Rook Sacrifices to Back Rank Mate">
-              <img src="https://i.ytimg.com/vi/0NtGd_EVMus/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-09">2026.05.09</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">Tactics Overload! Queen &amp; Rook Sacrifices to Back Rank Mate</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/0NtGd_EVMus" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card chess-card-short" data-video-id="g2nr3Z13g-w">
-            <button type="button" class="chess-thumb" data-embed="g2nr3Z13g-w" aria-label="動画を再生：An epic comeback from a piece down penguins #Chess #ChessComeback #NeverGiveUp #Lichess">
-              <img src="https://i.ytimg.com/vi/g2nr3Z13g-w/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-09">2026.05.09</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">An epic comeback from a piece down penguins #Chess #ChessComeback #NeverGiveUp #Lichess</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/g2nr3Z13g-w" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card chess-card-short" data-video-id="TZRm6VLsSDc">
-            <button type="button" class="chess-thumb" data-embed="TZRm6VLsSDc" aria-label="動画を再生：Winning is Harder Than It Looks! Simplify or Sacrifice?">
-              <img src="https://i.ytimg.com/vi/TZRm6VLsSDc/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-09">2026.05.09</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">Winning is Harder Than It Looks! Simplify or Sacrifice?</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/TZRm6VLsSDc" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-          <article class="chess-card chess-card-short" data-video-id="_fYYtlQfPHo">
-            <button type="button" class="chess-thumb" data-embed="_fYYtlQfPHo" aria-label="動画を再生：Smothered Mate, Double Check">
-              <img src="https://i.ytimg.com/vi/_fYYtlQfPHo/oar2.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
-              <span class="chess-play" aria-hidden="true"></span>
-            </button>
-            <div class="chess-body">
-              <div class="chess-meta"><time datetime="2026-05-08">2026.05.08</time><span class="chess-badge">ショート</span></div>
-              <h4 class="chess-title">Smothered Mate, Double Check</h4>
-              <a class="chess-link" href="https://www.youtube.com/shorts/_fYYtlQfPHo" target="_blank" rel="noopener noreferrer">YouTubeで見る</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="section section-alt" id="excel-art" aria-label="エクセルアート学部 作品発表">
       <div class="container">
         <div class="section-head">
@@ -1941,7 +1543,7 @@
       version: "0.4",
       newsCategories: ["すべて", "お知らせ", "研究成果", "イベント", "入試"],
       news: [
-        { date: "2026.12.27", category: "お知らせ", title: "ボードゲーム学群 チェス学類を新設し、チェス解説動画を公開しました" },
+        { date: "2026.12.27", category: "お知らせ", title: "ボードゲーム学群 チェス学類を新設し、チェス解説動画を公開しました", href: "./chess/" },
         { date: "2026.12.27", category: "研究", title: "エクセルアート学部が『神奈川沖浪裏』の制作過程動画を公開しました" },
         {
           date: "2026.12.23",
@@ -1985,7 +1587,7 @@
           status: "新設",
           name: "ボードゲーム学群 チェス学類",
           desc: "盤上の意思決定・戦術構造・エンドゲーム理論を探究。英語解説＋日本語字幕による公開講義も展開しています。チェスを学びながら英語も学べる！",
-          href: "#chess-college"
+          href: "./chess/"
         },
         {
           status: "第2弾で開設予定",
@@ -2076,7 +1678,15 @@
 
           const titleSpan = document.createElement("span");
           titleSpan.className = "news-title";
-          titleSpan.textContent = item.title;
+          if (item.href) {
+            const titleLink = document.createElement("a");
+            titleLink.className = "news-link";
+            titleLink.href = item.href;
+            titleLink.textContent = item.title;
+            titleSpan.appendChild(titleLink);
+          } else {
+            titleSpan.textContent = item.title;
+          }
 
           if (item.pdf) {
             const pdfSpan = document.createElement("span");
@@ -2115,7 +1725,7 @@
             const more = document.createElement("a");
             more.className = "faculty-more";
             more.href = f.href;
-            more.textContent = "公開講義を見る →";
+            more.textContent = "学類ページ・公開講義を見る →";
             card.appendChild(more);
           }
           facultyGridEl.appendChild(card);
@@ -2335,22 +1945,6 @@
       renderNewsTabs();
       renderNewsList();
       renderFaculties();
-
-      // チェス学類：サムネイルをクリックしたときだけ YouTube プレイヤーを読み込む
-      document.querySelectorAll("#chess-college .chess-thumb").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const id = btn.getAttribute("data-embed");
-          const frame = document.createElement("iframe");
-          frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-          frame.title = btn.getAttribute("aria-label").replace(/^動画を再生：/, "");
-          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-          frame.referrerPolicy = "strict-origin-when-cross-origin";
-          frame.allowFullscreen = true;
-          btn.replaceChildren(frame);
-          btn.disabled = true;
-          btn.style.cursor = "default";
-        });
-      });
 
       renderIr();
     })();
