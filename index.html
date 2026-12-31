@@ -1522,6 +1522,68 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script id="shuffle-top-videos">
+    document.addEventListener("DOMContentLoaded", function () {
+      var hero = document.getElementById("heroVideo");
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#campus-video .video-card"));
+      if (!hero || cards.length !== 2) return;
+
+      var heroSection = document.getElementById("hero-pv");
+      var slots = [{ video: hero, title: "南葉山科学大学 プロモーション映像" }].concat(cards.map(function (card) {
+        var caption = card.querySelector(".video-card-title");
+        return { video: card.querySelector("video"), caption: caption, title: caption.textContent };
+      }));
+      var items = slots.map(function (slot) {
+        var v = slot.video;
+        return {
+          src: v.getAttribute("src"),
+          sources: Array.prototype.map.call(v.querySelectorAll("source"), function (source) { return source.cloneNode(true); }),
+          poster: v.getAttribute("poster"),
+          aria: v.getAttribute("aria-label"),
+          title: slot.title
+        };
+      });
+
+      var order = items.map(function (_, i) { return i; });
+      var previous = null;
+      try { previous = window.localStorage.getItem("minami-hayama-video-order"); } catch (e) {}
+      do {
+        for (var i = order.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = order[i];
+          order[i] = order[j];
+          order[j] = tmp;
+        }
+      } while (order.join(",") === previous);
+      try { window.localStorage.setItem("minami-hayama-video-order", order.join(",")); } catch (e) {}
+
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      slots.forEach(function (slot, i) {
+        if (order[i] === i) return;
+        var item = items[order[i]];
+        var v = slot.video;
+        v.querySelectorAll("source").forEach(function (source) { source.remove(); });
+        item.sources.forEach(function (source) { v.insertBefore(source.cloneNode(true), v.firstChild); });
+        ["src", "poster"].forEach(function (attr) {
+          if (item[attr] === null) v.removeAttribute(attr);
+          else v.setAttribute(attr, item[attr]);
+        });
+        if (item.aria !== null) v.setAttribute("aria-label", item.aria);
+        if (slot.caption) slot.caption.textContent = item.title;
+        else if (heroSection) heroSection.setAttribute("aria-label", item.title);
+        var shouldAutoplay = v.autoplay;
+        if (reduce) v.removeAttribute("autoplay");
+        v.load();
+        if (reduce && shouldAutoplay) v.setAttribute("autoplay", "");
+        v.muted = v.hasAttribute("muted");
+        if (reduce) v.pause();
+        if (v.autoplay && !reduce) {
+          var playing = v.play();
+          if (playing && playing.catch) playing.catch(function () {});
+        }
+      });
+    });
+  </script>
   <script>
     const SITE_DATA = {
       version: "0.4",
