@@ -1522,67 +1522,139 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script id="shuffle-top-videos">
-    document.addEventListener("DOMContentLoaded", function () {
-      var hero = document.getElementById("heroVideo");
-      var cards = Array.prototype.slice.call(document.querySelectorAll("#campus-video .video-card"));
-      if (!hero || cards.length !== 2) return;
+  <script id="hero-playlist">
+(function () {
+  var v = document.getElementById("heroVideo");
+  if (!v) return;
+  var clips = [
+    "assets/hero-lab-penguin.mp4",
+    "assets/hero-prof-pudding.mp4",
+    "assets/hero-sumo-penguin.mp4"
+  ];
+  var order = [0, 1, 2];
+  var key = "minami-hayama-hero-order";
+  var previous = null;
+  try { previous = window.localStorage.getItem(key); } catch (e) {}
+  do {
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+  } while (order.join(",") === previous);
+  try {
+    window.localStorage.setItem(key, order.join(","));
+    window.localStorage.removeItem("minami-hayama-video-order");
+  } catch (e) {}
 
-      var heroSection = document.getElementById("hero-pv");
-      var slots = [{ video: hero, title: "南葉山科学大学 プロモーション映像" }].concat(cards.map(function (card) {
-        var caption = card.querySelector(".video-card-title");
-        return { video: card.querySelector("video"), caption: caption, title: caption.textContent };
-      }));
-      var items = slots.map(function (slot) {
-        var v = slot.video;
-        return {
-          src: v.getAttribute("src"),
-          sources: Array.prototype.map.call(v.querySelectorAll("source"), function (source) { return source.cloneNode(true); }),
-          poster: v.getAttribute("poster"),
-          aria: v.getAttribute("aria-label"),
-          title: slot.title
+  var position = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ui = v.parentNode.querySelector(".hero-cinema-ui");
+  var button = document.getElementById("heroPauseBtn");
+  var fade = document.createElement("canvas");
+  var fadeAnimation = null;
+  var preloader = null;
+  var fallback = false;
+
+  fade.setAttribute("aria-hidden", "true");
+  fade.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:none;";
+  v.parentNode.insertBefore(fade, ui);
+
+  v.querySelectorAll("source").forEach(function (source) { source.remove(); });
+  v.loop = false;
+  v.muted = true;
+
+  function hideFade() {
+    if (fadeAnimation) { fadeAnimation.cancel(); fadeAnimation = null; }
+    fade.style.display = "none";
+  }
+
+  function loadClip(src, playNow) {
+    if (!playNow) v.removeAttribute("autoplay");
+    else v.setAttribute("autoplay", "");
+    v.src = src;
+    v.load();
+    v.setAttribute("autoplay", "");
+    v.muted = true;
+    if (playNow) {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    } else {
+      v.pause();
+    }
+    if (button) {
+      button.textContent = playNow ? "一時停止" : "再生";
+      button.setAttribute("aria-pressed", String(!playNow));
+    }
+  }
+
+  function captureFrame() {
+    try {
+      if (v.readyState < 2 || !v.videoWidth) return;
+      if (fadeAnimation) { fadeAnimation.cancel(); fadeAnimation = null; }
+      fade.width = v.videoWidth;
+      fade.height = v.videoHeight;
+      fade.getContext("2d").drawImage(v, 0, 0, fade.width, fade.height);
+      fade.style.display = "block";
+    } catch (e) {
+      hideFade();
+    }
+  }
+
+  v.addEventListener("ended", function () {
+    if (fallback) return;
+    captureFrame();
+    position = (position + 1) % order.length;
+    loadClip(clips[order[position]], true);
+  });
+
+  v.addEventListener("playing", function () {
+    if (fade.style.display === "block" && !fadeAnimation) {
+      if (fade.animate) {
+        var animation = fade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" });
+        fadeAnimation = animation;
+        animation.onfinish = function () {
+          if (fadeAnimation === animation) hideFade();
         };
-      });
+      } else {
+        hideFade();
+      }
+    }
+    if (!fallback) {
+      var nextSrc = clips[order[(position + 1) % order.length]];
+      if (!preloader) {
+        preloader = document.createElement("video");
+        preloader.muted = true;
+        preloader.preload = "auto";
+      }
+      if (preloader.getAttribute("src") !== nextSrc) {
+        preloader.src = nextSrc;
+      }
+    }
+  });
 
-      var order = items.map(function (_, i) { return i; });
-      var previous = null;
-      try { previous = window.localStorage.getItem("minami-hayama-video-order"); } catch (e) {}
-      do {
-        for (var i = order.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = order[i];
-          order[i] = order[j];
-          order[j] = tmp;
-        }
-      } while (order.join(",") === previous);
-      try { window.localStorage.setItem("minami-hayama-video-order", order.join(",")); } catch (e) {}
+  v.addEventListener("error", function () {
+    if (fallback) return;
+    fallback = true;
+    var resume = !v.paused;
+    hideFade();
+    v.loop = true;
+    loadClip("assets/hero-pv.mp4", resume && !reduce);
+  });
 
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      slots.forEach(function (slot, i) {
-        if (order[i] === i) return;
-        var item = items[order[i]];
-        var v = slot.video;
-        v.querySelectorAll("source").forEach(function (source) { source.remove(); });
-        item.sources.forEach(function (source) { v.insertBefore(source.cloneNode(true), v.firstChild); });
-        ["src", "poster"].forEach(function (attr) {
-          if (item[attr] === null) v.removeAttribute(attr);
-          else v.setAttribute(attr, item[attr]);
-        });
-        if (item.aria !== null) v.setAttribute("aria-label", item.aria);
-        if (slot.caption) slot.caption.textContent = item.title;
-        else if (heroSection) heroSection.setAttribute("aria-label", item.title);
-        var shouldAutoplay = v.autoplay;
-        if (reduce) v.removeAttribute("autoplay");
-        v.load();
-        if (reduce && shouldAutoplay) v.setAttribute("autoplay", "");
-        v.muted = v.hasAttribute("muted");
-        if (reduce) v.pause();
-        if (v.autoplay && !reduce) {
-          var playing = v.play();
-          if (playing && playing.catch) playing.catch(function () {});
-        }
-      });
+  if (button) {
+    button.addEventListener("click", function () {
+      if (!v.paused) {
+        if (fadeAnimation) fadeAnimation.pause();
+      } else if (fadeAnimation) {
+        fadeAnimation.play();
+      }
     });
+  }
+
+  loadClip(clips[order[0]], !reduce);
+})();
   </script>
   <script>
     const SITE_DATA = {
